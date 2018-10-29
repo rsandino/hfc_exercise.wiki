@@ -27,7 +27,7 @@ To help projects run HFCs more efficiently, IPA has developed the `ipacheck` Sta
 
 **Logic Checks**
 
- 0 . Check that all submissions are using the most recent version of the survey form
+ 0. Check that all submissions are using the most recent version of the survey form
  1. Check that all interviews were completed
  2. Check that there are no duplicate observations
  3. Check that all surveys have consent
@@ -87,7 +87,7 @@ ssc install readreplace
 
 ## Software Requirements
 The `ipacheck` package makes extensive use of Stata's Excel modules in order to create output files that are easy
-to use and disseminate. Unfortunately, these features are only available as of **Stata 13.0 or later**. Therefore, users must have Stata 13.0 or greater installed on their machine prior to running the `ipacheck` templates. IPA employees with older versions of Stata should contact IT for access to a newer version.
+to use and disseminate. Unfortunately, these features are only available as of **Stata 14.1 or later**. Therefore, users must have Stata 14.1 or greater installed on their machine prior to running the `ipacheck` templates. IPA employees with older versions of Stata should contact IT for access to a newer version.
 
 ## Exercise
 Below is an exercise to show you how to use the `ipacheck` package. In the exercise, we will be working with data collected during a field visit for the 2017 Kenya Global Staff Training. The survey instrument is a simple household survey adapted from the Kenya Demographic and Health Survey. The data were collected using SurveyCTO, all PII have been removed and any gps points have been anonymized. 
