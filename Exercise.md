@@ -170,6 +170,9 @@ The following section will take you through the stages of setting up your HFCs. 
 
  16. Open the `research twoway` sheet and review the help boxes. This check is the same as the previous but allows you to summarize key outcomes by another variable (e.g. treatment status, enumerator, region, etc.) specified in the `by` column. **Update the columns with the data in the table just as you did with research oneway, but include `treatment` in the `by' column.**
 
+ 17. Open the `backchecks` sheet and review the help boxes. The columns `okrange_min`, `okrange_max`, `ttest`, and `reliability` allow for different specifications and tests, and the `type` column lets you specify what type of question each variable is. **Update the columns with the data in the table below.**
+[[images/bcsheet.png]]
+
 ### Section 3: Review the Output
  1. Once `master_check.do` has finished running, you should have an updated `hfc_output.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
 
@@ -195,11 +198,10 @@ The following section will take you through the stages of setting up your HFCs. 
 6. Open the `hfc_duplicates.xlsx` file and inspect the contents. Is this a case of a duplicate survey or is this the same interviewee?
 
 ### Section 4: Make Replacements
-
  1. Open the `hfc_replacements.xlsm` workbook and read the help boxes. This file is used to make batch corrections/edits to the survey dataset based on errors or violations found via the HFC template. You can either drop an observation, replace a value in an observation, or mark an observation as okay once you have confirmed the value and no longer want it to show up in your output files. Create a new sheet using the instruction sheet with the sheetname as `survey_data`, the ID variable as `key`, and the enumerator variable as `enumid`. When filling out this sheet, it is important to use `key` instead of the ID variable since there can be possible duplicates in your ID variable.  
 
- 2. After reviewing all your output files and communicating the output of the HFCs with your field teams you discover that the second duplicate observation is a duplicate, but has the correct values for the variables `relationship`, `pregnant`, and `childnum`. Use the replacements sheet to change `relationship` from `-999` to `1`, change `pregnant` from `-999` to `0`, change `childnum` from `-999` to `0`, and drop the duplicate with the `key` value `uuid:skdfj-aslkdjr-13lkMTDV`. Make sure to correctly specify the action as `drop`, `replace`, or `okay` for each change. **When dropping an observation, use `id` in the `variable` column and `1201` in the `value` column. This program confirms it is dropping the correct observation by ensuring the values of `variable` and `value` are correct for the key it is dropping.**
-
+ 2. After reviewing all your output files and communicating the output of the HFCs with your field teams you discover that one of the duplicate observations is a duplicate, but has the correct values for the variables `relationship`, `pregnant`, and `childnum`. Use the replacements sheet to change `relationship` from `-999` to `1`, change `pregnant` from `-999` to `0`, change `childnum` from `-999` to `0`, and drop the duplicate with the `key` value `uuid:skdfj-aslkdjr-13lkMTDV`. Make sure to correctly specify the action as `drop`, `replace`, or `okay` for each change. **When dropping an observation, use `id` in the `variable` column and `1201` in the `value` column. This program confirms it is dropping the correct observation by ensuring the values of `variable` and `value` are correct for the key it is dropping.**
+ 
  3. Add the file `hfc_replacements.xlsm` and the corresponding sheetname `survey_data` to the `0. setup` sheet of the inputs and name the file for the replacements log in Section 3. Verify that the replacements were made and the errors no longer appear in the output file. Inspect the output file for other potential replacements that can be made and add them to the list.
 
 ### Section 5: Rerun the HFCs
