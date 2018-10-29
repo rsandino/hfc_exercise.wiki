@@ -100,12 +100,12 @@ Below is an exercise to show you how to use the `ipacheck` package. In the exerc
 ```
 ipacheck new, exercise
 ```
-**Note:** if you are using the ipacheck package for your own project, you can use `ipacheck new` to download the file structure and input files without the exercise data.
+**Note:** if you are using the ipacheck package for your own project, you can use `ipacheck new` to download the file structure and input files without the exercise data. Use `help ipacheck` for the full functionality.
 
  2. Now that we're in the proper directory, let's take a look at the HFC files. Start with the `04_checks/01_inputs` folder. You should see these files:
 
-     - `hfc_inputs.xlsx` - this is the input Excel file; inside you'll find a convenient form for configuring the HFC commands.
-     - `hfc_replacements.xlsx` - this is the replacement Excel file; it is a running list of edits/corrections based on HFC outputs; these replacements can be automatically added to your workflow using `readreplace`.
+     - `hfc_inputs.xlsm` - this is the input Excel file; inside you'll find a convenient form for configuring the HFC commands.
+     - `hfc_replacements.xlsm` - this is the replacement Excel file; it is a running list of edits/corrections based on HFC outputs; these replacements can be automatically added to your workflow using `readreplace`.
   
 Now go back to the main folders, and navigate to `02_dofiles`.
    - `master_check.do` - this is the master dofile; it reads the inputs, makes any replacements, runs the HFC checks, runs back checks, outputs violations and produces the dashboard.
@@ -121,20 +121,31 @@ Now go back to the main folders, and navigate to `02_dofiles`.
 
 The following section will take you through the stages of setting up your HFCs. After each stage you are encouraged to run to the corresponding point in the `master_check.do` file to see the outputs created.
 
- 1. Open the `hfc_inputs.xlsx` file in Excel. This is where you'll configure the HFCs. Each logic check has its own worksheet. You'll notice, we've tried to make the input file more user-friendly by adding automatic formatting and help boxes in each sheet. In this exercise we're going to configure checks for the `survey_data.dta` dataset.
+ 1. Open the `hfc_inputs.xlsm` file in Excel. This is where you'll configure the HFCs. Each logic check has its own worksheet. You'll notice, we've tried to make the input file more user-friendly by adding automatic formatting and help boxes in each sheet. In this exercise we're going to configure checks for the `survey_data.dta` dataset.
 
- 2. Open the `0. setup` sheet. This sheet is where you set global options and link to the the appropriate files necessary for running the HFCs. **Update the sheet with the options below.** Section 1 of the `0. setup` sheet links to all the input and output files (Note: you can include file paths if the files are in separate folders). The *Master Tracking Dataset* refers to a Stata dataset containing your full sample list, either from census or previous survey waves. Section 2 specifies the names of the input and replacement files. Section 3 specifies the names of the output files. Section 4 specifies key variables in your survey. Section 5 specifies code values for don't know, missing, and not applicable. Section 6 includes options for Progress Report using the `progreport` command, which compares survey data to a master dataset for summaries of completion. Section 7 includes specifications for high-frequency checks and Section 8 specifies options for for back checks. Section 9 includes your SurveyCTO server and username so you can view observations from a link on the output sheet. Section 10 allows you to switch on/off any check. Even if you fill out a sheet or the specifications for a check, a check will not run if it is not turned on in Section 10.
+ 2. Open the `0. setup` sheet. This sheet is where you set global options and link to the the appropriate files necessary for running the HFCs. 
+* Section 1 of the `0. setup` sheet links to all the input and output files (Note: you can include file paths if the files are in separate folders). The *Master Tracking Dataset* refers to a Stata dataset containing your full sample list, either from census or previous survey waves. 
+* Section 2 specifies the names of the input and replacement files. 
+* Section 3 specifies the names of the output files.
+* Section 4 specifies key variables in your survey. 
+* Section 5 specifies code values for don't know, missing, and not applicable. 
+* Section 6 includes options for Progress Report using the `progreport` command, which compares survey data to a master dataset for summaries of completion. 
+* Section 7 includes specifications for high-frequency checks.
+* Section 8 specifies options for for back checks. 
+* Section 9 includes your SurveyCTO server and username so you can view observations from a link on the output sheet. 
+* Section 10 allows you to **switch on/off any check**. Even if you fill out a sheet or the specifications for a check, a check will not run if it is not turned on in Section 10.
+**Update the sheet with the options below.** 
  	![setup.PNG](images/setup.PNG)
 
- 3. Open the `1. incomplete` sheet and review the help boxes. This check verifies that all surveys have been completed. It corresponds with the `ipacheckcomplete` command in the `master_check.do` file. The `ipacheckcomplete` command can also check that each submission meets a minimum nonmissing entry threshold by specifying a threshold value in the `complete_percent` column. For our data set, a value of 1 in the variable `int_status` indicates a complete interview. **Update the `variable` and `complete_value` columns to `int_status` and `1` and update the `complete_percent` column to `40` indicating that we want to flag any submission that has less than 40% of entries as nonmissing.**
+ 3. Open the `1. incomplete` sheet and review the help boxes. This check verifies that all surveys have been completed. It corresponds with the `ipacheckcomplete` command in the `master_check.do` file. The `ipacheckcomplete` command can also check that each submission meets a minimum nonmissing entry threshold by specifying a threshold value in the `complete_percent` column. For our data set, a value of 2 in the variable `intstatus` indicates a complete interview. **Update the `variable` and `complete_value` columns to `int_status` and `2` and update the `complete_percent` column to `40` indicating that we want to flag any submission that has less than 40% of entries as nonmissing.**
 
- 4. Open the `2. duplicates` sheet and review the help boxes. This check verifies that there are no duplicate surveys. The inputs are loaded to the `ipacheckdups` command in the `master_check.do` file. **For our data set, the variable `hh_id` should contain no duplicates. Update the variable column to reflect this.**
+ 4. Open the `2. duplicates` sheet and review the help boxes. This check verifies that there are no duplicate surveys. The inputs are loaded to the `ipacheckdups` command in the `master_check.do` file. **For our data set, the variables `gpsLatitude` and `gpsLongitude` should contain no duplicates. Update the variable column to reflect this.**
 
  5. Open the `3. consent` sheet and review the help boxes. This check verifies that all surveys have consent. The inputs are loaded to the `ipacheckconsent` command in the `master_check.do` file. **For our data set, the value `1` for variable `consent` indicate consent. Update the `variable` and `consent_value` columns to reflect this.**
 
- 6. Open the `4. no miss` sheet and review the help boxes. This check verifies that certain variables have no missing values. The inputs are loaded to the `ipachecknomiss` command in the `master_check.do` file. For our dataset, the variables `enum_team`, `enum`, `enum_name`, `consent`, `consent_sign`, `hh_size`, `sd_educ`, `sd_educ_level`, `sd_educ_grade`, and `sd_religion` should have no missing values. **Update the `variable` column to reflect this.**
+ 6. Open the `4. no miss` sheet and review the help boxes. This check verifies that certain variables have no missing values. The inputs are loaded to the `ipachecknomiss` command in the `master_check.do` file. For our dataset, the variables `gpsLatitude`, `gpsLongitude`, `enumid`, `consent`, `consentsign`, `ward`, `gender`, and `age` should have no missing values. **Update the `variable` column to reflect this.**
 
- 7. Open the `5. follow up` sheet and review the help boxes. This check verifies that respondent data at follow up matches data in the master list. The inputs are loaded to `ipacheckfollowup` in the `master_check.do` file. For our dataset, we want to verify the consistency of `hh_size`, `hh_name1`, `hh_relation1`, `hh_gender1`, and `hh_age1` between the master list and the current dataset. **Add these variables to the `variable` column.**
+ 7. Open the `5. follow up` sheet and review the help boxes. This check verifies that respondent data at follow up matches data in the master list. The inputs are loaded to `ipacheckfollowup` in the `master_check.do` file. For our dataset, we want to verify the consistency of `gender` and `age` between the master list and the current dataset. **Add these variables to the `variable` column.**
 
  8. Open the `6. skip` sheet and review the help boxes. This check verifies survey logic and skip patterns. The inputs are loaded to the `ipacheckskip` command. **Update the `variable`, `assert` , and `if_condition` columns with the logic checks in the table below.**
  	![skip.PNG](images/skip.PNG)
@@ -149,7 +160,7 @@ The following section will take you through the stages of setting up your HFCs. 
  12. Open the `10. dates` sheet and review the help boxes. This check looks for common survey date errors. The inputs are loaded to the `ipacheckdates` command. **Update the `startdate`, `enddate` , and `surveystart` columns with the data in the table below.**
   	![dates.PNG](images/dates.PNG)
 
- 13. Open the `11. outliers` sheet and review the help boxes. This check looks for potential outliers in continuous variable values. The inputs are loaded to the `ipacheckoutliers` command. For our data set, we define a value 3.0 times the SD as an outlier for the variables `hh_size`, `as_total`, and all values of `hh_age`. **Update the `variable` and `multiplier` columns to reflect this.**
+ 13. Open the `11. outliers` sheet and review the help boxes. This check looks for potential outliers in continuous variable values. The inputs are loaded to the `ipacheckoutliers` command. For our data set, we define a value 3.0 times the SD as an outlier for the variables `salary` and `age`. **Update the `variable` and `multiplier` columns to reflect this.**
 
  14. Open the `enumdb` sheet and review the help boxes. This check creates the enumerator dashboard: `hfc_enumerators.xlsx`. It compiles productivity, missing, and nonreponse rates by surveyor and checks for the time spent surveying. The inputs are loaded to the `ipacheckenum` command. **Update the columns with the data in the table below.**
   	![enum.PNG](images/enum.PNG)
@@ -180,13 +191,17 @@ The following section will take you through the stages of setting up your HFCs. 
 
  4. Open the `hfc_research.xlsx` file and inspect the contents. Do the entries make sense? How would you summarize this for your PIs? **Is there anything else you might like to check?**
 
+ 5. Open the `hfc_tracking.xlsx` file and inspect the contents. How far along is survey progress? Is progress consistent by day and by ward?
+
+6. Open the `hfc_duplicates.xlsx` file and inspect the contents. Is this a case of a duplicate survey or is this the same interviewee?
+
 ### Section 4: Make Replacements
 
- 1. Open the `hfc_replacements.xlsx` workbook and read the help boxes. This file is used to make batch corrections/edits to the survey dataset based on errors or violations found via the HFC template. You may notice that it has the same column headings as the output file, this is by design. You can copy output violations directly into the replacement file and make corrections by updating the `newvalue` column if/when a solution is discovered after consultation with the field team.
+ 1. Open the `hfc_replacements.xlsm` workbook and read the help boxes. This file is used to make batch corrections/edits to the survey dataset based on errors or violations found via the HFC template. You can either drop an observation, replace a value in an observation, or mark an observation as okay once you have confirmed the value and no longer want it to show up in your output files. Create a new sheet using the instruction sheet with the sheetname as `survey_data`, the ID variable as `key`, and the enumerator variable as `enumid`. When filling out this sheet, it is important to use `key` instead of the ID variable since there can be possible duplicates in your ID variable.  
 
- 2. After communicating the output of the HFCs with your field teams you discover that the value of `129` in the `hh_age` variable that was caught by the constraint and outlier checks was incorrectly input. Back check data confirms that the enumerator entered an improper value. **To update the survey data correct the value to be `59` for that submission in the replacements file.**
+ 2. After reviewing all your output files and communicating the output of the HFCs with your field teams you discover that the second duplicate observation is a duplicate, but has the correct values for the variables `relationship`, `pregnant`, and `childnum`. Use the replacements sheet to change `relationship` from `-999` to `1`, change `pregnant` from `-999` to `0`, change `childnum` from `-999` to `0`, and drop the duplicate with the `key` value `uuid:skdfj-aslkdjr-13lkMTDV`. Make sure to correctly specify the action as `drop`, `replace`, or `okay` for each change. **When dropping an observation, use `id` in the `variable` column and `1201` in the `value` column. This program confirms it is dropping the correct observation by ensuring the values of `variable` and `value` are correct for the key it is dropping.**
 
- 3. Add the file `hfc_replacements.xlsx` to the `0. setup` sheet of the inputs and rerun the `master_check.do`. Verify that the replacements were made and the errors no longer appear in the output file. Inspect the output file for other potential replacements that can be made and add them to the list.
+ 3. Add the file `hfc_replacements.xlsm` and the corresponding sheetname `survey_data` to the `0. setup` sheet of the inputs and name the file for the replacements log in Section 3. Verify that the replacements were made and the errors no longer appear in the output file. Inspect the output file for other potential replacements that can be made and add them to the list.
 
 ### Section 5: Rerun the HFCs
  
