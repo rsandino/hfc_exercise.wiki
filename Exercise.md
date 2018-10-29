@@ -97,27 +97,20 @@ Below is an exercise to show you how to use the `ipacheck` package. In the exerc
 ### Section 1: Package Overview	
 
  1. To download the exercise, start by using the ipacheck command. This will initialize a folder structure, readme files, all the input sheets, and the data for the exercise: 
-``
+```
+ipacheck new, exercise
+```
+**Note:** if you are using the ipacheck package for your own project, you can use `ipacheck new` to download the file structure and input files without the exercise data.
 
- 1. Open Stata and navigate to the `2_HFCs` folder on your USB. You can use the `cd` command, e.g.
-
- 	```
- 	cd "USB/Exercises/HFCs and BCs - IPA/2_HFCs"
- 	```
-
- 2. Now that we're in the proper directory. Let's take a look at the HFC files. You can either use the file browser or simply type `ls` in the command window. These are the files necessary to get you started on a new HFC project, they are:
+ 2. Now that we're in the proper directory, let's take a look at the HFC files. Start with the `04_checks/01_inputs` folder. You should see these files:
 
      - `hfc_inputs.xlsx` - this is the input Excel file; inside you'll find a convenient form for configuring the HFC commands.
      - `hfc_replacements.xlsx` - this is the replacement Excel file; it is a running list of edits/corrections based on HFC outputs; these replacements can be automatically added to your workflow using `readreplace`.
-     - `master_check.do` - this is the master dofile; it reads the inputs, makes any replacements, runs the HFC checks, outputs violations and produces the dashboard.
+  
+Now go back to the main folders, and navigate to `02_dofiles`.
+   - `master_check.do` - this is the master dofile; it reads the inputs, makes any replacements, runs the HFC checks, runs back checks, outputs violations and produces the dashboard.
 
- 3. Open the `master_check.do` file and review the major sections. This file is the primary controller for the HFCs, it is documented to help you understand what it's doing at each stage. While most sections are set up to run automatically, it helps to have an idea of what is going on to be able to troubleshoot issues.
-
-   **Reality Check:** If you have internet you can also use one of the utility functions to pull fresh copies of these to your project folder by typing in the Stata terminal:
-
-   ```
-   ipacheck new
-   ```
+ 3. Open the `master_check.do` file and review the major sections. This file is the primary controller for the HFCs, it is documented to help you understand what it's doing at each stage. All sections are set up to run according to how you set up the inputs file, buy it helps to have an idea of what is going on to be able to troubleshoot issues.
 
    By pulling from a centralized source you'll always make sure you're starting fresh with the latest files. There are also a few other utility functions included in the `ipacheck` package including:
 
