@@ -147,29 +147,28 @@ The following section will take you through the stages of setting up your HFCs. 
 
  7. Open the `5. follow up` sheet and review the help boxes. This check verifies that respondent data at follow up matches data in the master list. The inputs are loaded to `ipacheckfollowup` in the `master_check.do` file. For our dataset, we want to verify the consistency of `gender` and `age` between the master list and the current dataset. **Add these variables to the `variable` column.**
 
- 8. Open the `6. skip` sheet and review the help boxes. This check verifies survey logic and skip patterns. The inputs are loaded to the `ipacheckskip` command. **Update the `variable`, `assert` , and `if_condition` columns with the logic checks in the table below.**
- 	![skip.PNG](images/skip.PNG)
+ 8. Open the `6. logic` sheet and review the help boxes. This check verifies survey logic and skip patterns. The inputs are loaded to the `ipachecklogic` command. **Update the `variable`, `assert` , and `if_condition` columns with the logic checks in the table below.**
+ 	[[images/skipsheet.png]]
 
  9. Open the `7. all miss` sheet and review the help boxes. This check verifies that certain variables are not all missing. The inputs are loaded to the `ipacheckallmiss` command in the `master_check.do` file. **For our data set, check all survey variables to see if any are all missing.** You can use the Stata wildcard `*` or `_all` to do it more efficiently!
 
  10. Open the `8. constraints` sheet and review the help boxes. This check verifies hard and soft constraints. The inputs are loaded to the `ipacheckconstraints` command in the `master_check.do` file. **Update the `variable`, `soft_min`, `soft_max`, `hard_min`, and `hard_max` columns with the logic checks in the table below. Notice that you can use Stata the wildcard `*` to specify constraints for all copies of variables in a repeat group.**
-  	![constraints.PNG](images/constraints.PNG)
+  	[[images/constraintsheet.png]]
 
  11. Open the `9. specify` sheet and review the help boxes. This check lists all nonmissing specify other values to identify possible recodes or new categories. The inputs are loaded to the `ipacheckspecify` command. **Update the child and parent column with all specify other variable combinations (hint: use `ds *_other` in the command window)** 
 
  12. Open the `10. dates` sheet and review the help boxes. This check looks for common survey date errors. The inputs are loaded to the `ipacheckdates` command. **Update the `startdate`, `enddate` , and `surveystart` columns with the data in the table below.**
-  	![dates.PNG](images/dates.PNG)
+  	[[images/datesheet.png]]
 
  13. Open the `11. outliers` sheet and review the help boxes. This check looks for potential outliers in continuous variable values. The inputs are loaded to the `ipacheckoutliers` command. For our data set, we define a value 3.0 times the SD as an outlier for the variables `salary` and `age`. **Update the `variable` and `multiplier` columns to reflect this.**
 
  14. Open the `enumdb` sheet and review the help boxes. This check creates the enumerator dashboard: `hfc_enumerators.xlsx`. It compiles productivity, missing, and nonreponse rates by surveyor and checks for the time spent surveying. The inputs are loaded to the `ipacheckenum` command. **Update the columns with the data in the table below.**
-  	![enum.PNG](images/enum.PNG)
+  	[[images/enumsheet.png]]
 
  15. Open the `research oneway` sheet and review the help boxes. This check creates table summaries of key research variables and outputs them to the research file: `hfc_research.xlsx`. The type of summary (means, medians, response frequencies, etc) is determined by the variable `type` specified (e.g. continuous, categorical, binary). The inputs are loaded to the first instance of the `ipacheckresearch` command. **Update the columns with the data in the table below.**
-  	![research1.PNG](images/research1.PNG)
+  	[[images/onewaysheet.png]]
 
- 16. Open the `research twoway` sheet and review the help boxes. This check is the same as the previous but allows you to summarize key outcomes by another variable (e.g. treatment status, enumerator, region, etc.) specified in the `by` column. **Update the columns with the data in the table below.**
-  	![research2.PNG](images/research2.PNG)
+ 16. Open the `research twoway` sheet and review the help boxes. This check is the same as the previous but allows you to summarize key outcomes by another variable (e.g. treatment status, enumerator, region, etc.) specified in the `by` column. **Update the columns with the data in the table just as you did with research oneway, but include `treatment` in the `by' column.**
 
 ### Section 3: Review the Output
  1. Once `master_check.do` has finished running, you should have an updated `hfc_output.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
