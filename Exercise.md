@@ -135,7 +135,7 @@ The following section will take you through the stages of setting up your HFCs. 
 * Section 9 includes your SurveyCTO server and username so you can view observations from a link on the output sheet. 
 * Section 10 allows you to **switch on/off any check**. Even if you fill out a sheet or the specifications for a check, a check will not run if it is not turned on in Section 10.
 **Update the sheet with the options below.** 
- 	![setupsheet.PNG](images/setupsheet.PNG)
+ 	[[images/setupsheet.png]]
 
  3. Open the `1. incomplete` sheet and review the help boxes. This check verifies that all surveys have been completed. It corresponds with the `ipacheckcomplete` command in the `master_check.do` file. The `ipacheckcomplete` command can also check that each submission meets a minimum nonmissing entry threshold by specifying a threshold value in the `complete_percent` column. For our data set, a value of 2 in the variable `intstatus` indicates a complete interview. **Update the `variable` and `complete_value` columns to `int_status` and `2` and update the `complete_percent` column to `40` indicating that we want to flag any submission that has less than 40% of entries as nonmissing.**
 
