@@ -1,0 +1,197 @@
+Jump to: [Introduction](#introduction) - [The ipacheck Package](#the-ipacheck-package) - [Installation](#installation) - [Software Requirements](#software-requirements) - [Exercise](#exercise)
+
+## Introduction
+A **high-frequency check (HFC)** is a check that is routinely performed on a survey/research dataset as it is being collected to monitor the quality of the data collection process and flag any potential issues. HFCs are similar in concept to the quality assurance (QA) checks that are commonly used in the tech sector for validating and cleaning server-side data; however, when referring to an HFC we make 2 important assumptions: 
+
+  1. The data are collected via survey or other active collection process.
+  2. The intended use of the data is to answer research question(s). 
+
+These assumptions focus our definition of the "quality" of our data to more clearly mean the data's ability to provide accurate and unbiased estimates of the outcomes and covariates of interest in our research study. 
+
+At IPA, HFCs are typically implemented in Stata, after the data have been downloaded, imported, and minimally cleaned. While the types of checks included among the HFCs can vary from project to project, they typically include checks of:
+
+ - Anomalous entries or submissions (e.g. outliers, duplicates, illogical responses, etc.)
+ - The consistency of data across forms/survey rounds
+ - The functioning of the survey program
+ - The performance of the enumerators
+ - General measures of "quality" (e.g. missingness, nonresponse, timing, etc.)
+
+Given the wealth of information they can provide, it’s hard to overstate just how important consistent implementation of HFCs are. Indeed, the ability to run faster and more detailed HFCs is one of the **MAJOR** advantages of digital data collection vis-a-vis paper. 
+
+## The ipacheck Package
+To help projects run HFCs more efficiently, IPA has developed the `ipacheck` Stata package. The package contains a set of user-written Stata commands that perform common checks and export the results to easy-to-read Excel documents. These commands can roughly be divided into 4 categories: Survey Tracking, Logic Checks, Enumerator Summaries, and Research Summaries. They perform the following checks:
+
+**Survey Tracking**
+
+ 1. Check the progress towards productivity/recruitment goals by day and by geographic variable
+
+**Logic Checks**
+
+ 0 . Check that all submissions are using the most recent version of the survey form
+ 1. Check that all interviews were completed
+ 2. Check that there are no duplicate observations
+ 3. Check that all surveys have consent
+ 4. Check that certain critical variables have no missing values
+ 5. Check that follow up record information matches original
+ 6. Check skip patterns and constraints
+ 7. Check that no variable has all missing values
+ 8. Check hard/soft constraints
+ 9. Check specify other variables for items that were mismarked as 'other'
+ 10. Check that date values fall within survey range
+ 11. Check that there are no outliers for unconstrained variables
+ 12. Compile all field comments
+ 13. Check SurveyCTO text audit fields for duration per question
+
+**Enumerator Summary**
+
+ 1. Check the percentage of “don’t know” and “refusal” values for each variable by enumerator
+ 2. Check the percentage giving each answer for key filter questions by enumerator
+ 3. Check the percentage of survey refusals by enumerator
+ 4. Check the number of surveys per day by enumerator
+ 5. Check average interview duration by enumerator
+ 6. Check the duration of consent and other important questions (anthropometrics, games, etc) by enumerator
+ 7. Check the percentage of choosing "other" response by enumerator
+ 8. Check summary statistics of key variables by enumerator
+
+**Research Summary**
+
+ 1. Check the frequencies of responses to key research variables.
+ 2. Check the frequencies of responses by treatment status.
+ 3. Check the frequencies of responses by demographic/geographic characteristics.
+ 4. Check for any variables with low response variance.
+ 5. Check refusal/not found rates by treatment status.
+
+## Installation
+The `ipacheck.pkg` package bundles a series of user-written Stata commands created to expedite running high-frequency checks at IPA. To install, open Stata and enter one of the following:
+
+```Stata
+/* option #1 ‐ GitHub install (NOTE: requires internet)  */
+net install ipacheck, ///
+	from("https://raw.githubusercontent.com/PovertyAction/high-frequency-checks/master/ado") ///
+	replace
+
+/* option #2 ‐ local install */
+net install ipacheck, ///
+	from("C:/directory/to/ado/") ///
+	replace
+```
+
+**Note:** you will need to replace `"C:/directory/to/ado"` with the path to the ado folder in the folder.
+
+The templates also rely on two other IPA Stata commands: `cfout` and `readreplace`. These can be installed in the Stata command window using `ssc`, i.e.
+
+```
+ssc install cfout
+ssc install readreplace
+```
+
+## Software Requirements
+The `ipacheck` package makes extensive use of Stata's Excel modules in order to create output files that are easy
+to use and disseminate. Unfortunately, these features are only available as of **Stata 13.0 or later**. Therefore, users must have Stata 13.0 or greater installed on their machine prior to running the `ipacheck` templates. IPA employees with older versions of Stata should contact IT for access to a newer version.
+
+## Exercise
+Below is an exercise to show you how to use the `ipacheck` package. In the exercise, we will be working with data collected during a field visit for the 2017 Kenya Global Staff Training. The survey instrument is a simple household survey adapted from the Kenya Demographic and Health Survey. The data were collected using SurveyCTO, all PII have been removed and any gps points have been anonymized. 
+
+## Instructions
+
+### Section 1: Package Overview	
+
+ 1. Open Stata and navigate to the `2_HFCs` folder on your USB. You can use the `cd` command, e.g.
+
+ 	```
+ 	cd "USB/Exercises/HFCs and BCs - IPA/2_HFCs"
+ 	```
+
+ 2. Now that we're in the proper directory. Let's take a look at the HFC files. You can either use the file browser or simply type `ls` in the command window. These are the files necessary to get you started on a new HFC project, they are:
+
+     - `hfc_inputs.xlsx` - this is the input Excel file; inside you'll find a convenient form for configuring the HFC commands.
+     - `hfc_replacements.xlsx` - this is the replacement Excel file; it is a running list of edits/corrections based on HFC outputs; these replacements can be automatically added to your workflow using `readreplace`.
+     - `master_check.do` - this is the master dofile; it reads the inputs, makes any replacements, runs the HFC checks, outputs violations and produces the dashboard.
+
+ 3. Open the `master_check.do` file and review the major sections. This file is the primary controller for the HFCs, it is documented to help you understand what it's doing at each stage. While most sections are set up to run automatically, it helps to have an idea of what is going on to be able to troubleshoot issues.
+
+   **Reality Check:** If you have internet you can also use one of the utility functions to pull fresh copies of these to your project folder by typing in the Stata terminal:
+
+   ```
+   ipacheck new
+   ```
+
+   By pulling from a centralized source you'll always make sure you're starting fresh with the latest files. There are also a few other utility functions included in the `ipacheck` package including:
+
+   - `ipacheck update` - downloads the updated ado files directly from GitHub whenever IPA HQ releases an update so you don't have to go through the above [Installation](#installation) process again.
+   - `ipacheck version` - lists the current installed versions of the user-written commands (useful for verifying you have the latest installed).
+
+### Section 2: Configure the inputs
+
+The following section will take you through the stages of setting up your HFCs. After each stage you are encouraged to run to the corresponding point in the `master_check.do` file to see the outputs created.
+
+ 1. Open the `hfc_inputs.xlsx` file in Excel. This is where you'll configure the HFCs. Each logic check has its own worksheet. You'll notice, we've tried to make the input file more user-friendly by adding automatic formatting and help boxes in each sheet. In this exercise we're going to configure checks for the `GST_Kenya_Household_Survey_Cleaned.dta` dataset.
+
+ 2. Open the `0. setup` sheet. This sheet is where you set global options and link to the the appropriate files necessary for running the HFCs. **Update the sheet with the options below.** Section 1 of the `0. setup` sheet links to all the input and output files (Note: you can include file paths if the files are in separate folders). The *Master Tracking Dataset* refers to a Stata dataset containing your full sample list, either from census or previous survey waves. Section 2 specifies the names of key variables in your survey. Section 3 identifies key 
+ 	![setup.PNG](images/setup.PNG)
+
+ 3. Open the `1. incomplete` sheet and review the help boxes. This check verifies that all surveys have been completed. It corresponds with the `ipacheckcomplete` command in the `master_check.do` file. The `ipacheckcomplete` command can also check that each submission meets a minimum nonmissing entry threshold by specifying a threshold value in the `complete_percent` column. For our data set, a value of 1 in the variable `int_status` indicates a complete interview. **Update the `variable` and `complete_value` columns to `int_status` and `1` and update the `complete_percent` column to `40` indicating that we want to flag any submission that has less than 40% of entries as nonmissing.**
+
+ 4. Open the `2. duplicates` sheet and review the help boxes. This check verifies that there are no duplicate surveys. The inputs are loaded to the `ipacheckdups` command in the `master_check.do` file. **For our data set, the variable `hh_id` should contain no duplicates. Update the variable column to reflect this.**
+
+ 5. Open the `3. consent` sheet and review the help boxes. This check verifies that all surveys have consent. The inputs are loaded to the `ipacheckconsent` command in the `master_check.do` file. **For our data set, the value `1` for variable `consent` indicate consent. Update the `variable` and `consent_value` columns to reflect this.**
+
+ 6. Open the `4. no miss` sheet and review the help boxes. This check verifies that certain variables have no missing values. The inputs are loaded to the `ipachecknomiss` command in the `master_check.do` file. For our dataset, the variables `enum_team`, `enum`, `enum_name`, `consent`, `consent_sign`, `hh_size`, `sd_educ`, `sd_educ_level`, `sd_educ_grade`, and `sd_religion` should have no missing values. **Update the `variable` column to reflect this.**
+
+ 7. Open the `5. follow up` sheet and review the help boxes. This check verifies that respondent data at follow up matches data in the master list. The inputs are loaded to `ipacheckfollowup` in the `master_check.do` file. For our dataset, we want to verify the consistency of `hh_size`, `hh_name1`, `hh_relation1`, `hh_gender1`, and `hh_age1` between the master list and the current dataset. **Add these variables to the `variable` column.**
+
+ 8. Open the `6. skip` sheet and review the help boxes. This check verifies survey logic and skip patterns. The inputs are loaded to the `ipacheckskip` command. **Update the `variable`, `assert` , and `if_condition` columns with the logic checks in the table below.**
+ 	![skip.PNG](images/skip.PNG)
+
+ 9. Open the `7. all miss` sheet and review the help boxes. This check verifies that certain variables are not all missing. The inputs are loaded to the `ipacheckallmiss` command in the `master_check.do` file. **For our data set, check all survey variables to see if any are all missing.** You can use the Stata wildcard `*` or `_all` to do it more efficiently!
+
+ 10. Open the `8. constraints` sheet and review the help boxes. This check verifies hard and soft constraints. The inputs are loaded to the `ipacheckconstraints` command in the `master_check.do` file. **Update the `variable`, `soft_min`, `soft_max`, `hard_min`, and `hard_max` columns with the logic checks in the table below. Notice that you can use Stata the wildcard `*` to specify constraints for all copies of variables in a repeat group.**
+  	![constraints.PNG](images/constraints.PNG)
+
+ 11. Open the `9. specify` sheet and review the help boxes. This check lists all nonmissing specify other values to identify possible recodes or new categories. The inputs are loaded to the `ipacheckspecify` command. **Update the child and parent column with all specify other variable combinations (hint: use `ds *_other` in the command window)** 
+
+ 12. Open the `10. dates` sheet and review the help boxes. This check looks for common survey date errors. The inputs are loaded to the `ipacheckdates` command. **Update the `startdate`, `enddate` , and `surveystart` columns with the data in the table below.**
+  	![dates.PNG](images/dates.PNG)
+
+ 13. Open the `11. outliers` sheet and review the help boxes. This check looks for potential outliers in continuous variable values. The inputs are loaded to the `ipacheckoutliers` command. For our data set, we define a value 3.0 times the SD as an outlier for the variables `hh_size`, `as_total`, and all values of `hh_age`. **Update the `variable` and `multiplier` columns to reflect this.**
+
+ 14. Open the `enumdb` sheet and review the help boxes. This check creates the enumerator dashboard: `hfc_enumerators.xlsx`. It compiles productivity, missing, and nonreponse rates by surveyor and checks for the time spent surveying. The inputs are loaded to the `ipacheckenum` command. **Update the columns with the data in the table below.**
+  	![enum.PNG](images/enum.PNG)
+
+ 15. Open the `research oneway` sheet and review the help boxes. This check creates table summaries of key research variables and outputs them to the research file: `hfc_research.xlsx`. The type of summary (means, medians, response frequencies, etc) is determined by the variable `type` specified (e.g. continuous, categorical, binary). The inputs are loaded to the first instance of the `ipacheckresearch` command. **Update the columns with the data in the table below.**
+  	![research1.PNG](images/research1.PNG)
+
+ 16. Open the `research twoway` sheet and review the help boxes. This check is the same as the previous but allows you to summarize key outcomes by another variable (e.g. treatment status, enumerator, region, etc.) specified in the `by` column. **Update the columns with the data in the table below.**
+  	![research2.PNG](images/research2.PNG)
+
+### Section 3: Review the Output
+ 1. Once `master_check.do` has finished running, you should have an updated `hfc_output.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
+
+ 2. Using the `hfc_output.xlsx` file. Answer the following questions:
+
+     - **How many interviews have been conducted?**
+     - **Are we missing any submissions that we planned?**
+     - **Is everyone using the latest form version?**
+     - **How many incomplete interviews are there? Inspect any incomplete observations and see if you can figure out what is going on. (Hint use the `list` or `browse` commands)**
+     - **How many duplicates are there?**
+     - **How may variables have missing values that shouldn't be missing?** 
+     - **How many skip pattern/logic violations are there? What can be done to prevent/resolve these?**
+     - **How many constraint violations are there? Do any values appear to be nonsensical? What should be done?**
+     - **Do you see any specify options that could be recoded or new categories?**
+     - **Do all surveys have appropriate dates? What could be going on if not?**
+
+ 3. Open the `hfc_enumerators.xlsx` file and inspect the contents. Do you notice any significant differences between the enumerators? **What should be done in response to these findings?**
+
+ 4. Open the `hfc_research.xlsx` file and inspect the contents. Do the entries make sense? How would you summarize this for your PIs? **Is there anything else you might like to check?**
+
+### Section 4: Make Replacements
+
+ 1. Open the `hfc_replacements.xlsx` workbook and read the help boxes. This file is used to make batch corrections/edits to the survey dataset based on errors or violations found via the HFC template. You may notice that it has the same column headings as the output file, this is by design. You can copy output violations directly into the replacement file and make corrections by updating the `newvalue` column if/when a solution is discovered after consultation with the field team.
+
+ 2. After communicating the output of the HFCs with your field teams you discover that the value of `129` in the `hh_age` variable that was caught by the constraint and outlier checks was incorrectly input. Back check data confirms that the enumerator entered an improper value. **To update the survey data correct the value to be `59` for that submission in the replacements file.**
+
+ 3. Add the file `hfc_replacements.xlsx` to the `0. setup` sheet of the inputs and rerun the `master_check.do`. Verify that the replacements were made and the errors no longer appear in the output file. Inspect the output file for other potential replacements that can be made and add them to the list.
+
+### Section 5: Rerun the HFCs
+ 
+ 1. Rerun the `master_check.do` and verify that the replacements were made and the errors no longer appear in the output file. Inspect the output file for other potential replacements that can be made and add them to the list.
