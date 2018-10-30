@@ -173,10 +173,10 @@ The following section will take you through the stages of setting up your HFCs. 
  17. Open the `backchecks` sheet and review the help boxes. The columns `okrange_min`, `okrange_max`, `ttest`, and `reliability` allow for different specifications and tests, and the `type` column lets you specify what type of question each variable is. **Update the columns with the data in the table below.**
 [[images/bcsheet.png]]
 
-### Section 3: Review the Output
- 1. Once `master_check.do` has finished running, you should have an updated `hfc_output.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
+### Section 3: Run and Review the Output
+ 1. Open `master_check.do` and make sure it references the correct location and input file in line 17. Run the whole do file. Once `master_check.do` has finished running, you should have an updated `hfc_outputs.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
 
- 2. Using the `hfc_output.xlsx` file. Answer the following questions:
+ 2. Using the `hfc_outputs.xlsx` file. Answer the following questions:
 
      - **How many interviews have been conducted?**
      - **Are we missing any submissions that we planned?**
@@ -195,7 +195,7 @@ The following section will take you through the stages of setting up your HFCs. 
 
  5. Open the `hfc_tracking.xlsx` file and inspect the contents. How far along is survey progress? Is progress consistent by day and by ward?
 
-6. Open the `hfc_duplicates.xlsx` file and inspect the contents. Is this a case of a duplicate survey or is this the same interviewee?
+6. Open the `hfc_duplicates.xlsx` file and inspect the contents. Why do you think the duplicate occurred?
 
 ### Section 4: Make Replacements
  1. Open the `hfc_replacements.xlsm` workbook and read the help boxes. This file is used to make batch corrections/edits to the survey dataset based on errors or violations found via the HFC template. You can either drop an observation, replace a value in an observation, or mark an observation as okay once you have confirmed the value and no longer want it to show up in your output files. Create a new sheet using the instruction sheet with the sheetname as `survey_data`, the ID variable as `key`, and the enumerator variable as `enumid`. When filling out this sheet, it is important to use `key` instead of the ID variable since there can be possible duplicates in your ID variable.  
