@@ -121,7 +121,7 @@ Now go back to the main folders, and navigate to `02_dofiles`.
 
 The following section will take you through the stages of setting up your HFCs. After each stage you are encouraged to run to the corresponding point in the `master_check.do` file to see the outputs created.
 
- 1. Open the `hfc_inputs.xlsm` file in Excel. This is where you'll configure the HFCs. Each logic check has its own worksheet. You'll notice, we've tried to make the input file more user-friendly by adding automatic formatting and help boxes in each sheet. In this exercise we're going to configure checks for the `survey_data.dta` dataset.
+ 1. Navigate to the `04_checks/01_inputs` folder and open the `hfc_inputs.xlsm` file in Excel. This is where you'll configure the HFCs. Each logic check has its own worksheet. You'll notice, we've tried to make the input file more user-friendly by adding automatic formatting and help boxes in each sheet. In this exercise we're going to configure checks for the `survey_data.dta` dataset.
 
  2. Open the `0. setup` sheet. This sheet is where you set global options and link to the the appropriate files necessary for running the HFCs. 
 * Section 1 of the `0. setup` sheet links to all the input and output files (Note: you can include file paths if the files are in separate folders). The *Master Tracking Dataset* refers to a Stata dataset containing your full sample list, either from census or previous survey waves. 
@@ -174,10 +174,9 @@ The following section will take you through the stages of setting up your HFCs. 
 [[images/bcsheet.png]]
 
 ### Section 3: Run and Review the Output
- 1. Open `master_check.do` and make sure it references the correct location and input file in line 17. Run the whole do file. Once `master_check.do` has finished running, you should have an updated `hfc_outputs.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
+ 1. Navigate to the `02_dofiles` folder to open `master_check.do` and make sure it references the correct location and input file in line 17. Run the whole do file. Once `master_check.do` has finished running, you should have an updated `hfc_outputs.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
 
- 2. Using the `hfc_outputs.xlsx` file. Answer the following questions:
-
+ 2. Navigate to the `04_checks/02_outputs` folder and open the `hfc_outputs.xlsx` file. Answer the following questions:
      - **How many interviews have been conducted?**
      - **Are we missing any submissions that we planned?**
      - **Is everyone using the latest form version?**
@@ -193,12 +192,12 @@ The following section will take you through the stages of setting up your HFCs. 
 
  4. Open the `hfc_research.xlsx` file and inspect the contents. Do the entries make sense? How would you summarize this for your PIs? **Is there anything else you might like to check?**
 
- 5. Open the `hfc_tracking.xlsx` file and inspect the contents. How far along is survey progress? Is progress consistent by day and by ward?
+ 5. Open the `hfc_duplicates.xlsx` file and inspect the contents. Why do you think the duplicate occurred?
 
-6. Open the `hfc_duplicates.xlsx` file and inspect the contents. Why do you think the duplicate occurred?
+ 6. Navigate to the `03_tracking/02_outputs` folder to open the `hfc_tracking.xlsx` file and inspect the contents. How far along is survey progress? Is progress consistent by day and by ward?
 
 ### Section 4: Make Replacements
- 1. Open the `hfc_replacements.xlsm` workbook and read the help boxes. This file is used to make batch corrections/edits to the survey dataset based on errors or violations found via the HFC template. You can either drop an observation, replace a value in an observation, or mark an observation as okay once you have confirmed the value and no longer want it to show up in your output files. Create a new sheet using the instruction sheet with the sheetname as `survey_data`, the ID variable as `key`, and the enumerator variable as `enumid`. When filling out this sheet, it is important to use `key` instead of the ID variable since there can be possible duplicates in your ID variable.  
+ 1. Open the `hfc_replacements.xlsm` workbook (in the `04_checks/01_inputs` folder) and read the help boxes. This file is used to make batch corrections/edits to the survey dataset based on errors or violations found via the HFC template. You can either drop an observation, replace a value in an observation, or mark an observation as okay once you have confirmed the value and no longer want it to show up in your output files. Create a new sheet using the instruction sheet with the sheetname as `survey_data`, the ID variable as `key`, and the enumerator variable as `enumid`. When filling out this sheet, it is important to use `key` instead of the ID variable since there can be possible duplicates in your ID variable.  
 
  2. After reviewing all your output files and communicating the output of the HFCs with your field teams you discover that one of the duplicate observations is a duplicate, but has the correct values for the variables `relationship`, `pregnant`, and `childnum`. Use the replacements sheet to change `relationship` from `.d` to `1`, change `pregnant` from `.d` to `0`, change `childnum` from `.d` to `0`, and drop the duplicate with the `key` value `uuid:skdfj-aslkdjr-13lkMTDV`. Make sure to correctly specify the action as `drop`, `replace`, or `okay` for each change. **When dropping an observation, use `id` in the `variable` column and `1201` in the `value` column. This program confirms it is dropping the correct observation by ensuring the values of `variable` and `value` are correct for the key it is dropping.**
  
