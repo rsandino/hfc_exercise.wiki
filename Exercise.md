@@ -110,6 +110,8 @@ ipacheck new, exercise
 Now go back to the main folders, and navigate to `02_dofiles`.
    - `master_check.do` - this is the master dofile; it reads the inputs, makes any replacements, runs the HFC checks, runs back checks, outputs violations and produces the dashboard.
 
+Navigate to the `06_media` folder and unzip the `survey_media` zip file. This contains all the media files for text audits and field comments.
+
  3. Open the `master_check.do` file and review the major sections. This file is the primary controller for the HFCs, it is documented to help you understand what it's doing at each stage. All sections are set up to run according to how you set up the inputs file, buy it helps to have an idea of what is going on to be able to troubleshoot issues.
 
    By pulling from a centralized source you'll always make sure you're starting fresh with the latest files. There are also a few other utility functions included in the `ipacheck` package including:
@@ -162,9 +164,9 @@ The following section will take you through the stages of setting up your HFCs. 
 
  13. Open the `11. outliers` sheet and review the help boxes. This check looks for potential outliers in continuous variable values. The inputs are loaded to the `ipacheckoutliers` command. For our data set, we define a value 3.0 times the SD as an outlier for the variables `salary` and `childnum`. **Update the `variable` and `multiplier` columns to reflect this.**
 
- 14. Open the `12. field comments` sheet and review the help boxes. Notice none of these are required since we specified the variable name of the comments in the `0. setup` sheet. 
+ 14. Open the `12. field comments` sheet and review the help boxes. Notice none of these are required since we specified the variable name of the comments in the `0. setup` sheet. The comments files are in the `06_media/survey_media` folder.
 
- 15. Open the `13. text audit` sheet and review the help boxes. The `group_name` refers to the groups coded in the SurveyCTO xlsform. For this exercise, we will look at the `consent_grp` group to review duration of the survey once consent has been confirmed. Enter `consent_grp` in the `group_name` column. 
+ 15. Open the `13. text audit` sheet and review the help boxes. The `group_name` refers to the groups coded in the SurveyCTO xlsform. For this exercise, we will look at the `consent_grp` group to review duration of the survey once consent has been confirmed. Enter `consent_grp` in the `group_name` column. The text audit files are in the `06_media/survey_media` folder.
 
  16. Open the `enumdb` sheet and review the help boxes. This check creates the enumerator dashboard: `hfc_enumerators.xlsx`. It compiles productivity, missing, and nonresponse rates by surveyor and checks for the time spent surveying. The inputs are loaded to the `ipacheckenum` command. **Update the columns with the data in the table below.**
   	[[images/enumsheet.png]]
@@ -178,7 +180,7 @@ The following section will take you through the stages of setting up your HFCs. 
 [[images/bcsheet.png]]
 
 ### Section 3: Run and Review the Output
- 1. Navigate to the `02_dofiles` folder to open `master_check.do` and make sure it references the correct location and input file in line 17. Run the whole do file. Once `master_check.do` has finished running, you should have an updated `hfc_outputs.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
+ 1. *Before running your checks, make sure you have unzipped the `06_media/survey_media` folder.* Navigate to the `02_dofiles` folder to open `master_check.do` and make sure it references the correct location and input file in line 17. Run the whole do file. Once `master_check.do` has finished running, you should have an updated `hfc_outputs.xlsx` available. This file contains lists of check violations encountered by the HFC program. Open this file and inspect the contents. You'll notice it is arranged in the same format as the input with a separate sheet for each check. The output also includes a summary with overall violation counts.
 
  2. Navigate to the `04_checks/02_outputs` folder and open the `hfc_outputs.xlsx` file. Answer the following questions:
      - **How many interviews have been conducted?**
@@ -203,7 +205,7 @@ The following section will take you through the stages of setting up your HFCs. 
 ### Section 4: Make Replacements
  1. Open the `hfc_replacements.xlsm` workbook (in the `04_checks/01_inputs` folder) and read the help boxes. This file is used to make batch corrections/edits to the survey dataset based on errors or violations found via the HFC template. You can either drop an observation, replace a value in an observation, or mark an observation as okay once you have confirmed the value and no longer want it to show up in your output files. Create a new sheet using the instruction sheet with the sheetname as `survey_data`, the ID variable as `key`, and the enumerator variable as `enumid`. When filling out this sheet, it is important to use `key` instead of the ID variable since there can be possible duplicates in your ID variable.  
 
- 2. After reviewing all your output files and communicating the output of the HFCs with your field teams you discover that one of the duplicate observations is a duplicate, but has the correct values for the variables `relationship`, `pregnant`, and `childnum`. Use the replacements sheet to change `relationship` from `.d` to `1`, change `pregnant` from `.d` to `0`, change `childnum` from `.d` to `0`, and drop the duplicate with the `key` value `uuid:skdfj-aslkdjr-13lkMTDV`. Make sure to correctly specify the action as `drop`, `replace`, or `okay` for each change. **When dropping an observation, use `id` in the `variable` column and `1201` in the `value` column. This program confirms it is dropping the correct observation by ensuring the values of `variable` and `value` are correct for the key it is dropping.**
+ 2. After reviewing all your output files and communicating the output of the HFCs with your field teams you discover that one of the duplicate observations is a duplicate, but has the correct values for the variables `relationship`, `pregnant`, and `childnum`. Use the replacements sheet to change `relationship` from `.d` to `1`, change `pregnant` from `.d` to `0`, change `childnum` from `.d` to `0` for the observation with the `key` value `uuid:faddd692-de86-11e8-9f32-f2801f111128`, and drop the duplicate with the `key` value `uuid:fade4d02-de86-11e8-9f32-f2801f197841`. Make sure to correctly specify the action as `drop`, `replace`, or `okay` for each change. **When dropping an observation, use `id` in the `variable` column and `1201` in the `value` column. This program confirms it is dropping the correct observation by ensuring the values of `variable` and `value` are correct for the key it is dropping.**
  
  3. Add the file `hfc_replacements.xlsm` and the corresponding sheetname `survey_data` to the `0. setup` sheet of the inputs and name the file for the replacements log in Section 3. Verify that the replacements were made and the errors no longer appear in the output file. Inspect the output file for other potential replacements that can be made and add them to the list.
 
