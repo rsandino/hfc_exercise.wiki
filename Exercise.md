@@ -112,7 +112,7 @@ Now go back to the main folders, and navigate to `02_dofiles`.
 
 Navigate to the `06_media` folder and unzip the `survey_media` zip file. This contains all the media files for text audits and field comments.
 
- 3. Open the `master_check.do` file and review the major sections. This file is the primary controller for the HFCs, it is documented to help you understand what it's doing at each stage. All sections are set up to run according to how you set up the inputs file, buy it helps to have an idea of what is going on to be able to troubleshoot issues.
+ 3. Open the `master_check.do` file and review the major sections. This file is the primary controller for the HFCs, it is documented to help you understand what it's doing at each stage. All sections are set up to run according to how you set up the inputs file, but it helps to have an idea of what is going on to be able to troubleshoot issues.
 
    By pulling from a centralized source you'll always make sure you're starting fresh with the latest files. There are also a few other utility functions included in the `ipacheck` package including:
 
