@@ -40,7 +40,7 @@ To help projects run HFCs more efficiently, IPA has developed the `ipacheck` Sta
  10. Check that date values fall within survey range
  11. Check that there are no outliers for unconstrained variables
  12. Compile all field comments
- 13. Check SurveyCTO text audit fields for duration per question
+ 13. Review SurveyCTO text audit fields for duration per question
 
 **Enumerator Summary**
 
@@ -162,15 +162,19 @@ The following section will take you through the stages of setting up your HFCs. 
 
  13. Open the `11. outliers` sheet and review the help boxes. This check looks for potential outliers in continuous variable values. The inputs are loaded to the `ipacheckoutliers` command. For our data set, we define a value 3.0 times the SD as an outlier for the variables `salary` and `childnum`. **Update the `variable` and `multiplier` columns to reflect this.**
 
- 14. Open the `enumdb` sheet and review the help boxes. This check creates the enumerator dashboard: `hfc_enumerators.xlsx`. It compiles productivity, missing, and nonresponse rates by surveyor and checks for the time spent surveying. The inputs are loaded to the `ipacheckenum` command. **Update the columns with the data in the table below.**
+ 14. Open the `12. field comments` sheet and review the help boxes. Notice none of these are required since we specified the variable name of the comments in the `0. setup` sheet. 
+
+ 15. Open the `13. text audit` sheet and review the help boxes. The `group_name` refers to the groups coded in the SurveyCTO xlsform. For this exercise, we will look at the `consent_grp` group to review duration of the survey once consent has been confirmed. Enter `consent_grp` in the `group_name` column. 
+
+ 16. Open the `enumdb` sheet and review the help boxes. This check creates the enumerator dashboard: `hfc_enumerators.xlsx`. It compiles productivity, missing, and nonresponse rates by surveyor and checks for the time spent surveying. The inputs are loaded to the `ipacheckenum` command. **Update the columns with the data in the table below.**
   	[[images/enumsheet.png]]
 
- 15. Open the `research oneway` sheet and review the help boxes. This check creates table summaries of key research variables and outputs them to the research file: `hfc_research.xlsx`. The type of summary (means, medians, response frequencies, etc) is determined by the variable `type` specified (e.g. continuous, categorical, binary). The inputs are loaded to the first instance of the `ipacheckresearch` command. **Update the columns with the data in the table below.**
+ 17. Open the `research oneway` sheet and review the help boxes. This check creates table summaries of key research variables and outputs them to the research file: `hfc_research.xlsx`. The type of summary (means, medians, response frequencies, etc) is determined by the variable `type` specified (e.g. continuous, categorical, binary). The inputs are loaded to the first instance of the `ipacheckresearch` command. **Update the columns with the data in the table below.**
   	[[images/onewaysheet.png]]
 
- 16. Open the `research twoway` sheet and review the help boxes. This check is the same as the previous but allows you to summarize key outcomes by another variable (e.g. treatment status, enumerator, region, etc.) specified in the `by` column. **Update the columns with the data in the table just as you did with research oneway, but include `treatment` in the `by' column.**
+ 18. Open the `research twoway` sheet and review the help boxes. This check is the same as the previous but allows you to summarize key outcomes by another variable (e.g. treatment status, enumerator, region, etc.) specified in the `by` column. **Update the columns with the data in the table just as you did with research oneway, but include `treatment` in the `by' column.**
 
- 17. Open the `backchecks` sheet and review the help boxes. The columns `okrange_min`, `okrange_max`, `ttest`, and `reliability` allow for different specifications and tests, and the `type` column lets you specify what type of question each variable is. **Update the columns with the data in the table below.**
+ 19. Open the `backchecks` sheet and review the help boxes. The columns `okrange_min`, `okrange_max`, `ttest`, and `reliability` allow for different specifications and tests, and the `type` column lets you specify what type of question each variable is. **Update the columns with the data in the table below.**
 [[images/bcsheet.png]]
 
 ### Section 3: Run and Review the Output
